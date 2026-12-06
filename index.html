@@ -89,6 +89,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .stores{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
 .store{display:flex;align-items:center;gap:10px;background:#111;color:#fff;text-decoration:none;padding:9px 18px;border-radius:12px;min-width:170px;transition:transform .15s}
 .store:hover{transform:translateY(-2px)}
+.store.soon{cursor:default;opacity:.75}.store.soon:hover{transform:none}
 .store svg{width:26px;height:26px;fill:#fff;flex:none}
 .store small{display:block;font-size:.68rem;opacity:.8;line-height:1}
 .store b{display:block;font:700 1.08rem Inter,sans-serif;line-height:1.2}
@@ -405,7 +406,7 @@ footer{padding:44px 0 36px;border-top:1px solid var(--line);color:var(--muted);f
 <script>
 /* ====== CONFIGURA AQUÍ ====== */
 const DUZA = {
-  android: "https://play.google.com/store/apps/details?id=com.duza.miapp",   // enlace de Google Play, ej. https://play.google.com/store/apps/details?id=...
+  android: "",   // enlace de Google Play: https://play.google.com/store/apps/details?id=com.duza.miapp (poner cuando la app esté publicada)
   ios: "",       // enlace de App Store,  ej. https://apps.apple.com/app/id...
   email: "omarcardenasvenegas@gmail.com"  // correo de contacto
 };
@@ -413,6 +414,11 @@ const DUZA = {
 document.querySelectorAll('[data-store]').forEach(a=>{
   const url = DUZA[a.dataset.store];
   if(url){ a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  else {
+    a.removeAttribute('href'); a.classList.add('soon');
+    a.setAttribute('aria-disabled','true');
+    a.querySelector('small').textContent = 'PRÓXIMAMENTE';
+  }
 });
 const c = document.getElementById('contact-link');
 if(DUZA.email){ c.href = 'mailto:' + DUZA.email; } else { c.remove(); }
